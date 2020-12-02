@@ -1,24 +1,29 @@
 from collections import Counter
 
+
 def load_data():
     with open("data/02.txt", "r") as f:
         content = f.read().split("\n")
 
     data = []
     for c in content:
-        data.append({
-            "rule": [int(i) for i in c.split(":")[0].split(" ")[0].split("-")],
-            "letter": c.split(":")[0].split(" ")[1],
-            "password": c.split(":")[1].strip()
-        })
+        data.append(
+            {
+                "rule": [int(i) for i in c.split(":")[0].split(" ")[0].split("-")],
+                "letter": c.split(":")[0].split(" ")[1],
+                "password": c.split(":")[1].strip(),
+            }
+        )
     return data
+
 
 def is_valid_1(password, letter, rule):
     occ = Counter(password)[letter]
     return rule[0] <= occ <= rule[1]
 
+
 def is_valid_2(password, letter, rule):
-    return (password[rule[0]-1] == letter) ^ int(password[rule[1]-1] == letter)
+    return (password[rule[0] - 1] == letter) ^ int(password[rule[1] - 1] == letter)
 
 
 if __name__ == "__main__":
