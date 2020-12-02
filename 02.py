@@ -23,7 +23,7 @@ def is_valid_1(password, letter, rule):
 
 
 def is_valid_2(password, letter, rule):
-    return (password[rule[0] - 1] == letter) ^ int(password[rule[1] - 1] == letter)
+    return (password[rule[0] - 1] == letter) ^ (password[rule[1] - 1] == letter)
 
 
 if __name__ == "__main__":
