@@ -18,8 +18,7 @@ def is_valid_1(password, letter, rule):
     return rule[0] <= occ <= rule[1]
 
 def is_valid_2(password, letter, rule):
-    occ = int(password[rule[0]-1] == letter) + int(password[rule[1]-1] == letter)
-    return occ == 1
+    return (password[rule[0]-1] == letter) ^ int(password[rule[1]-1] == letter)
 
 
 if __name__ == "__main__":
