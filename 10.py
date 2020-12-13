@@ -8,11 +8,6 @@ def load_data():
     return data
 
 
-def count(i):
-    """count paths between i and i + 3"""
-    pass
-
-
 if __name__ == "__main__":
     adapters = load_data()
 
