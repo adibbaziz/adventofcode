@@ -1,3 +1,1 @@
-# adventofcode
-
-2020 solutions
+Advent of code solutions
